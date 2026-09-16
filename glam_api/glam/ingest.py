@@ -196,10 +196,41 @@ def add_product_rasters_from_storage():
                 logging.debug(ds_date)
                 logging.debug(product_id)
                 valid_product = Product.objects.get(product_id=slugify(product_id))
-                try:
-                    ds = ProductRaster.objects.get(product=valid_product, date=ds_date)
-                    logging.debug(f"{filename} exists")
-                except ProductRaster.DoesNotExist:
+                existing = ProductRaster.objects.filter(
+                    product=valid_product, date=ds_date
+                )
+                existing_count = existing.count()
+                if existing_count > 1:
+                    logging.warning(
+                        f"{existing_count} duplicate ProductRaster rows found for "
+                        f"{valid_product.product_id} on {ds_date}; skipping {filename}"
+                    )
+                elif existing_count == 1:
+                    existing_dataset = existing.first()
+                    if existing_dataset.prelim and not prelim:
+                        # final data has arrived for a date we only had
+                        # preliminary data for; replace the prelim record
+                        # and clean up its now-orphaned file in storage.
+                        old_key = existing_dataset.file_object.name
+                        new_key = f"product-rasters/{filename}"
+                        logging.info(
+                            f"replacing prelim data with final data: {filename}"
+                        )
+                        base_file = os.path.basename(filename)
+                        name, _ = os.path.splitext(base_file)
+                        existing_dataset.prelim = False
+                        existing_dataset.name = name
+                        existing_dataset.local_path = filename
+                        existing_dataset.file_object = new_key
+                        existing_dataset.save()
+                        if old_key and old_key != new_key:
+                            logging.info(f"deleting superseded prelim file {old_key}")
+                            s3_client.delete_object(
+                                Bucket=settings.AWS_STORAGE_BUCKET_NAME, Key=old_key
+                            )
+                    else:
+                        logging.debug(f"{filename} exists")
+                else:
                     # if it doesn't exist, make it
                     new_dataset = ProductRaster(
                         product=valid_product,
