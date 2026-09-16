@@ -20,7 +20,7 @@ RUN poetry config virtualenvs.create false
 RUN poetry install
 # Force no-binary rasterio install via pip
 RUN pip uninstall -y rasterio
-RUN pip install rasterio --no-binary rasterio --no-cache-dir
+RUN pip install rasterio==1.5.0 --no-binary rasterio --no-cache-dir
 
 # Copy project files
 COPY . .
