@@ -7,7 +7,7 @@ import os
 import logging
 import tqdm
 
-from datetime import timedelta
+from datetime import date, timedelta
 
 from django.conf import settings
 
@@ -98,14 +98,9 @@ def download_new():
             elif parts[-1] == "esi":
                 product = Downloader(f"{parts[-1]}/{parts[-2].upper()}")
 
-            if valid_product.composite:
-                start_date = latest.date + timedelta(
-                    days=valid_product.composite_period
-                )
-            else:
-                start_date = latest.date + timedelta(days=1)
+            start_date = latest.date + timedelta(days=1)
 
-            end_date = latest.date + timedelta(days=30)
+            end_date = date.today()
 
             if not os.path.exists(settings.PRODUCT_DATASET_LOCAL_PATH):
                 os.makedirs(settings.PRODUCT_DATASET_LOCAL_PATH)
@@ -166,12 +161,9 @@ def download_new_by_product(product_id):
         elif parts[-1] == "esi":
             product = Downloader(f"{parts[-1]}/{parts[-2].upper()}")
 
-        if valid_product.composite:
-            start_date = latest.date + timedelta(days=valid_product.composite_period)
-        else:
-            start_date = latest.date + timedelta(days=1)
+        start_date = latest.date + timedelta(days=1)
 
-        end_date = latest.date + timedelta(days=30)
+        end_date = date.today()
 
         if not os.path.exists(settings.PRODUCT_DATASET_LOCAL_PATH):
             os.makedirs(settings.PRODUCT_DATASET_LOCAL_PATH)
