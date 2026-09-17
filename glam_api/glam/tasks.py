@@ -131,10 +131,10 @@ def download_new():
 
 def download_new_by_product(product_id):
 
+    downloads = []
+
     try:
         product = Product.objects.get(product_id=product_id)
-
-        downloads = []
 
         vi = None
 
