@@ -18,6 +18,13 @@ COPY pyproject.toml .
 RUN python -m pip install poetry
 RUN poetry config virtualenvs.create false
 RUN poetry install
+# Force no-binary rasterio install linked against system GDAL, which has
+# HDF4 support (rasterio's PyPI wheel bundles its own GDAL build that
+# doesn't). Pinned to 1.3.11, the newest version that still builds against
+# this image's GDAL (3.6.2); anything newer requires GDAL >=3.8.
+RUN pip uninstall -y rasterio
+RUN pip install "setuptools<81" wheel cython
+RUN pip install --no-build-isolation rasterio==1.3.11 --no-binary rasterio --no-cache-dir
 
 # Copy project files
 COPY . .
