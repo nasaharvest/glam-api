@@ -14,7 +14,11 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         self.stdout.write(f"Downloading new Rasters")
-        download_new()
+        downloads = download_new()
+
+        if not any(downloads):
+            self.stdout.write("No new rasters downloaded; skipping upload and ingest.")
+            return
 
         self.stdout.write(f"Uploading new Rasters to S3")
         upload_files_from_directory(
