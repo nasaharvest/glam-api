@@ -1,6 +1,45 @@
 # CHANGELOG
 
 
+## v1.15.5 (2026-11-30)
+
+### Bug Fixes
+
+- Correct composite date-range logic in download_new
+  ([`54f2cee`](https://github.com/nasaharvest/glam-api/commit/54f2cee482e0659cebe0d9f6840b4c82de008e8d))
+
+- Harden ingest against duplicate rows and replace prelim data with final
+  ([`c0e4ae8`](https://github.com/nasaharvest/glam-api/commit/c0e4ae8d18944ce7f673f4ae5af22190254c47d0))
+
+- Initialize downloads before the try block in download_new_by_product
+  ([`4b5120b`](https://github.com/nasaharvest/glam-api/commit/4b5120b96d39a77e43415921349a5084ae29539d))
+
+- Restore HDF4 support in Dockerfile.downloads
+  ([`abe7e16`](https://github.com/nasaharvest/glam-api/commit/abe7e16e9f4afbdc86503f4320d44cf6868cf8de))
+
+### Build System
+
+- Bump Dockerfile.downloads base image to Python 3.12
+  ([`bbe2698`](https://github.com/nasaharvest/glam-api/commit/bbe26984c65926a68b17cd8a687514eaacfb1923))
+
+- Bump glam-processing to 0.5.1
+  ([`d5ca782`](https://github.com/nasaharvest/glam-api/commit/d5ca7824b0cdf0399102c002f72e215b198be49d))
+
+- Bump glam-processing to 0.5.2
+  ([`b7703ee`](https://github.com/nasaharvest/glam-api/commit/b7703ee48576a562dc6804f4f7e852b9bf185311))
+
+- Drop forced no-binary rasterio reinstall in Dockerfile.downloads
+  ([`a18a251`](https://github.com/nasaharvest/glam-api/commit/a18a251e240859be100ac67d0e868e33d8cb1b3d))
+
+- Pin forced rasterio reinstall to the locked version
+  ([`cd8d3c8`](https://github.com/nasaharvest/glam-api/commit/cd8d3c85494899ff8783814ec14b778e0c21d72b))
+
+### Performance Improvements
+
+- Skip upload/ingest when download_new finds nothing new
+  ([`36c4b5f`](https://github.com/nasaharvest/glam-api/commit/36c4b5fac4f8508be8d5c013cf4f54034ef92067))
+
+
 ## v1.15.4 (2026-03-12)
 
 ### Bug Fixes
