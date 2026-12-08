@@ -81,6 +81,8 @@ def get_product_id_from_filename(filename):
         return "servir-12wk-esi"
     elif any(text in filename for text in ["vnp09h1.ndvi", "vnp09h1-ndvi"]):
         return "vnp09h1-ndvi"
+    elif any(text in filename for text in ["vj209h1.ndvi", "vj209h1-ndvi"]):
+        return "vj209h1-ndvi"
     elif any(text in filename for text in ["mod09q1.ndvi", "mod09q1-ndvi"]):
         return "mod09q1-ndvi"
     elif any(text in filename for text in ["myd09q1.ndvi", "myd09q1-ndvi"]):
