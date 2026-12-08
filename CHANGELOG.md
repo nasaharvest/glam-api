@@ -1,6 +1,19 @@
 # CHANGELOG
 
 
+## v1.15.6 (2026-12-08)
+
+### Bug Fixes
+
+- Recognize VJ209H1 filenames in ingest storage sweep
+  ([`bf188bf`](https://github.com/nasaharvest/glam-api/commit/bf188bf5e9771584ab3d77d972f2b7786461733a))
+
+### Build System
+
+- Bump glam-processing to 0.6.0
+  ([`ef9f487`](https://github.com/nasaharvest/glam-api/commit/ef9f487688102e9e4a1ab91198ab4ccef6950c09))
+
+
 ## v1.15.5 (2026-11-30)
 
 ### Bug Fixes
