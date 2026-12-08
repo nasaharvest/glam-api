@@ -1586,14 +1586,14 @@ test = ["coverage[toml]", "ddt (>=1.1.1,!=1.4.3)", "mock ; python_version < \"3.
 
 [[package]]
 name = "glam-processing"
-version = "0.5.2"
+version = "0.6.0"
 description = ""
 optional = false
 python-versions = "<4.0,>=3.12"
 groups = ["main"]
 files = [
-    {file = "glam_processing-0.5.2-py3-none-any.whl", hash = "sha256:17b11608f54802f90322108f68b594fb524d932b0b3d4f0ba4c9843817b81f44"},
-    {file = "glam_processing-0.5.2.tar.gz", hash = "sha256:b1ce259f231989bee2b922556db735556dcc067a9ba5ae05a505bcf5d3ccf046"},
+    {file = "glam_processing-0.6.0-py3-none-any.whl", hash = "sha256:dbe2fd89f32be99a5e4ae92d3d9aadcf12551709c9033fd56f81dab45d4ebafe"},
+    {file = "glam_processing-0.6.0.tar.gz", hash = "sha256:d8fa8488e6940ddfdb6a08b3dea4ba2f3e7be31b0c09ccda550855973ab86339"},
 ]
 
 [package.dependencies]
@@ -4506,4 +4506,4 @@ propcache = ">=0.2.1"
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12, <4.0"
-content-hash = "fc22007b0f5305925444b99b827703bbdec60c6d78154647f9efb8279e6a43b6"
+content-hash = "2716c05e6b95444c09a7630a08ef41859dff9422cd8076cae59c8e3f163d06d7"
