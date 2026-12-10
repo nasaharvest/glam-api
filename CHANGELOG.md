@@ -1,6 +1,14 @@
 # CHANGELOG
 
 
+## v1.15.7 (2026-12-10)
+
+### Bug Fixes
+
+- Run collectstatic in image build, bump to python:3.12-slim-bookworm
+  ([`056b3e0`](https://github.com/nasaharvest/glam-api/commit/056b3e0f6aa4ba32ca3b73c8f4e48313beaabab2))
+
+
 ## v1.15.6 (2026-12-08)
 
 ### Bug Fixes
